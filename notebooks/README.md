@@ -5,9 +5,14 @@ Each assignment combines study notes, a runnable setup, and exercises. Keep the 
 | Notebook | Focus |
 | --- | --- |
 | [01 · From MaleCNS to detailed balance](assignments/01_from_malecns_to_detailed_balance.ipynb) | Build effective weights from contact counts and verify reversibility exactly on a small network. |
-| [02 · Can spontaneous fluctuations predict a response?](assignments/02_fluctuations_and_step_response.ipynb) | Reuse the completed first assignment to compare exact step responses with the equilibrium prediction from spontaneous covariance. |
+| [02 · Can spontaneous fluctuations predict a response?](assignments/02_fluctuations_and_step_response.ipynb) | Worked assignment comparing exact step responses with the equilibrium prediction from spontaneous covariance. |
+| [03 · From exact dynamics to Monte Carlo](assignments/03_monte_carlo_response.ipynb) | Worked assignment with saved results. Check a single-site simulator and compare sampled response and covariance estimates with the exact finite-state reference. |
+| [04 · How much precision can we buy with the same simulation budget?](assignments/04_precision_of_resting_estimates.ipynb) | Worked benchmark of independent starts, overlapping time windows, and conditional readout drift. |
+| [05 · From a three-neuron circuit to a sparse connectome](assignments/05_graph_and_validation.ipynb) | Measure the incoming weight retained by each circuit and check sparse updates against a dense reference. |
+| [06 · Irreversibility and response on nested circuits](assignments/06_subgraph_dynamics.ipynb) | Estimate path asymmetry and a readout-specific response gap with independent-chain intervals. |
+| [07 · Irreversibility in the traced connectome](assignments/07_full_connectome.ipynb) | Prove nonreversibility with a two-cell cycle and measure time asymmetry over the full modeled CNS. |
 
-The [professional notebooks](professional/) will hold reviewed implementations and research figures.
+The [professional notebooks](professional/) reproduce the graph audit, independent-chain estimates, and paper figures. Worked assignments 06 and 07 use the exported CSVs so that you can study the estimators without repeating the full simulations.
 
 ## Local setup
 

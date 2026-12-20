@@ -15,7 +15,7 @@
   <a href="./notebooks/">Open the research notebooks</a>
 </p>
 
-Can spontaneous fluctuations in a neural network predict how it responds to a weak stimulus? The Stochastic Fly studies this question in a binary stochastic model constrained by the MaleCNS fruit fly connectome. A symmetric coupling matrix provides an equilibrium reference. Restoring the antisymmetric part lets us test how the accuracy of the fluctuation–response prediction changes in the directed model.
+The Stochastic Fly studies a stochastic binary neural network whose couplings are derived from the MaleCNS fruit fly connectome. A symmetric network provides a reversible Gibbs reference. A two-neuron cycle proves that restoring the directed couplings breaks detailed balance in the model of all 165,122 traced cells. Exact enumeration resolves a small response gap in a three-cell circuit. In larger simulations, the estimated response gap at the DNp01 readout remains uncertain.
 
 Michele Magrini · Mathematical Models for Neural Networks · Sapienza University of Rome
 
@@ -23,10 +23,12 @@ Michele Magrini · Mathematical Models for Neural Networks · Sapienza Universit
 
 | Notebook | Exercise |
 | --- | --- |
-| [01 · From MaleCNS to detailed balance](notebooks/assignments/01_from_malecns_to_detailed_balance.ipynb) | Build signed couplings from contact counts, solve the finite-state dynamics, and compare stationary currents and cycle affinities. |
-| [02 · Can spontaneous fluctuations predict a response?](notebooks/assignments/02_fluctuations_and_step_response.ipynb) | Compare an exact response to a weak field with the prediction from resting covariance. |
+| [01–04 · Exact dynamics and Monte Carlo](notebooks/README.md) | Build the three-cell circuit, solve its stationary dynamics and compare sampled response estimators with the exact result. |
+| [05 · Anatomical coverage](notebooks/assignments/05_graph_and_validation.ipynb) | Expand nested circuits and validate the sparse simulator. |
+| [06 · Subgraph dynamics](notebooks/assignments/06_subgraph_dynamics.ipynb) | Measure time asymmetry and estimate the response gap on circuits up to 8,192 neurons. |
+| [07 · Full connectome](notebooks/assignments/07_full_connectome.ipynb) | Derive the exact cycle witness and estimate time asymmetry across 165,122 traced neurons. |
 
-The first notebook includes a completed three-cell validation. The second contains a runnable setup and open exercises. Both use exact finite-state calculations to establish a reference for later trajectory-based experiments on larger circuits. See the [notebook setup](notebooks/README.md) for dependencies and data files.
+The [professional notebooks](notebooks/professional/) reproduce the graph audit, independent-chain estimates, and figures. The [notebook guide](notebooks/README.md) lists dependencies, input data, and the worked assignments.
 
 ## Local preview
 

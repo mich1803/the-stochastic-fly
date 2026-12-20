@@ -21,7 +21,8 @@
       <nav aria-label="Article shortcuts">
         <a href="#foundations">Foundations</a>
         <a href="#examples">Applications</a>
-        <a href="#research-question">Research question</a>
+        <a href="#methods">Methods</a>
+        <a href="#results">Results</a>
       </nav>
     </div>
   </header>
@@ -33,7 +34,9 @@
         <nav aria-label="Article sections">
           <a href="#foundations">Foundations</a>
           <a href="#examples">Applications</a>
-          <a href="#research-question">Research question</a>
+          <a href="#methods">Methods</a>
+          <a href="#results">Results</a>
+          <a href="#discussion">Discussion</a>
         </nav>
       </details>
     </div>
@@ -41,6 +44,10 @@
 
   <main class="paper-body">
     <article aria-label="The Stochastic Fly">
+      <section class="abstract" aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p>We use the MaleCNS connectome to study how directed wiring changes the dynamics of a stochastic binary neural network. A symmetric coupling matrix provides a reversible Gibbs reference. Restoring directed couplings creates a nonzero configuration-space cycle affinity, which proves that detailed balance fails in the full model. Simulations of 165,122 traced neurons estimate a mean log forward-to-reverse probability ratio of 4.97 per 1,000 update attempts (95% interval 4.93 to 5.01). In a three-cell MaleCNS circuit, exact enumeration also resolves a small error in the equilibrium prediction for the response to a visual-population field. At larger scales the sampled covariance yields intervals too wide to resolve the error at the DNp01 readout.</p>
+      </section>
       <section aria-labelledby="foundations">
         <h2 id="foundations">1. A stochastic network on MaleCNS</h2>
         <p class="lead">Can spontaneous neural activity tell us how a circuit will respond when we stimulate it? At equilibrium, a fluctuation–response relation gives a precise answer. The directed wiring of the fly nervous system provides a way to test when that prediction remains useful in a stochastic neural model.</p>
@@ -75,7 +82,7 @@
 
         <h3 id="equilibrium">1.4 Detailed balance and the response at equilibrium</h3>
         <p>A distribution π is stationary if the Markov update leaves it invariant. Detailed balance additionally requires <span class="math">π(σ)P(σ, σ′) = π(σ′)P(σ′, σ)</span> for every pair of configurations. At finite β with finite fields, each single-cell flip and each self-transition has positive probability. On a finite network this gives a unique stationary distribution, including for asymmetric couplings. Whether there is a net probability current between individual pairs is a separate question.</p>
-        <p>When <span class="math">J<sub>ij</sub> = J<sub>ji</sub></span>, the zero diagonal and a constant field give the energy below. The energy difference for changing a single cell from 0 to 1 is <span class="math">−φ<sub>i</sub></span>. The logistic update is therefore the one-cell conditional distribution of the Gibbs law, and uniform random-sequential updates satisfy detailed balance. Asymmetric couplings can support stationary probability currents and invalidate this equilibrium construction. <a href="#ref-sk">Aguilera et al. (2023)</a>.</p>
+        <p>When <span class="math">J<sub>ij</sub> = J<sub>ji</sub></span>, the zero diagonal and a constant field give the energy below. This is the pairwise energy used to analyze symmetric recurrent networks such as the Hopfield model. Here, the energy difference for changing a single cell from 0 to 1 is <span class="math">−φ<sub>i</sub></span>. The logistic update is therefore the one-cell conditional distribution of the Gibbs law, and uniform random-sequential updates satisfy detailed balance. Asymmetric couplings can sustain stationary probability currents, as in studies of the asymmetric Sherrington–Kirkpatrick model. Our couplings come from anatomical counts. <a href="#ref-hopfield">Hopfield (1982)</a>, <a href="#ref-sk">Aguilera et al. (2023)</a>.</p>
         <div class="equation" role="group" aria-label="At symmetric coupling, the energy has a pair interaction term and a fixed field term. The stationary probability is proportional to the exponential of minus beta times energy.">
           <div>E(σ) = −(<i>g</i>/2) ∑<sub>i,j</sub> J<sub>ij</sub>σ<sub>i</sub>σ<sub>j</sub> − ∑<sub>i</sub> (h<sub>i</sub> − θ<sub>i</sub>)σ<sub>i</sub></div>
           <div>π<sub>G</sub>(σ) ∝ exp[−βE(σ)]</div>
@@ -112,13 +119,13 @@
         <p>A complementary example comes from FlyWire, the separate adult female brain reconstruction. Shiu and colleagues built a spiking model from its connectivity and transmitter predictions, used it to identify candidates involved in taste responses, and tested selected predictions experimentally. It illustrates how a dynamical model can turn structural data into a perturbation experiment. <a href="#ref-shiu">Shiu et al. (2024)</a>.</p>
 
         <h3 id="research-question">2.3 From task performance to a prediction from equilibrium</h3>
-        <p>In a task-oriented machine-learning study, the graph can constrain a system optimized for a score such as chess performance. Our objective is to test a specific prediction about the dynamics of a fixed-weight model. <strong>For which population pairs and timescales can spontaneous fluctuations predict the response to a weak field as the model departs from detailed balance?</strong></p>
+        <p>In a task-oriented machine-learning study, the graph can constrain a system optimized for a score such as chess performance. Here the weights are fixed by the data and the model assumptions. <strong>Does restoring anatomical directionality make the stochastic dynamics irreversible, and can we measure the resulting error in an equilibrium prediction of the LPLC2-to-DNp01 response?</strong></p>
         <p>To construct the reversible reference, we decompose the signed, normalized matrix <i>J</i> from <a href="#model">Section 1.3</a> into its symmetric part <i>S</i> and antisymmetric part <i>K</i>. We then vary their relative contribution through α.</p>
         <div class="equation" role="group" aria-label="S is the average of J and its transpose. K is half their difference. J alpha is S plus alpha times K.">
           <div><span class="math">S = (J + J<sup>T</sup>)/2</span>, &nbsp;<span class="math">K = (J − J<sup>T</sup>)/2</span></div>
           <div><span class="math">J<sub>α</sub> = S + αK</span>, &nbsp;<span class="math">0 ≤ α ≤ 1</span></div>
         </div>
-        <p>At <span class="math">α = 0</span> the dynamics is reversible under the specified update rule. At <span class="math">α = 1</span> the weights equal the directed effective coupling inferred from MaleCNS. Symmetrizing can introduce a reverse coupling where an anatomical edge is one-way, so the symmetric end is a mathematical control. The comparison holds the modeled cells, update rule, fields at rest and values of β, <i>g</i> and θ fixed. Since the interpolation also changes incoming strengths and can shift mean activity, we will monitor the operating point at each α and check whether any change in predictive accuracy persists when overall coupling strength is matched. Independent row normalization after symmetrization would in general break symmetry.</p>
+        <p>At <span class="math">α = 0</span> the dynamics is reversible under the specified update rule. At <span class="math">α = 1</span> the weights equal the directed effective coupling inferred from MaleCNS. Symmetrizing can introduce a reverse coupling where an anatomical edge is one-way, so the symmetric end is a mathematical control. In the main comparison we hold the modeled cells, update rule, baseline field, β, <i>g</i> and θ fixed. The interpolation may change incoming strength and resting activity. A separate gain control tests the effect of matching the overall coupling norm.</p>
         <p>For a prespecified input set <i>I</i> and readout set <i>R</i>, define <i>B</i> as the sum of the input states and <i>O</i> as the fraction of active readout cells. Adding ε to the field of each input cell gives the energy perturbation <span class="math">−εB(σ)</span> at the symmetric reference. The same intervention is applied at each α. <a href="#fig-pathway">Figure 3</a> shows one anatomically motivated pair.</p>
         <div class="equation" role="group" aria-label="B sums the activity of the input cells. O averages the activity of the readout cells.">
           <div><span class="math">B(σ) = ∑<sub>i∈I</sub> σ<sub>i</sub></span>, &nbsp;<span class="math">O(σ) = (1/|R|) ∑<sub>i∈R</sub> σ<sub>i</sub></span></div>
@@ -130,15 +137,77 @@
             <li><span class="key-input"></span>LPLC2 input · B</li>
             <li><span class="key-output"></span>DNp01 readout · O</li>
           </ul>
-          <figcaption><strong>Figure 3.</strong> Example of an input population and a readout in a documented visual pathway. Blue traces show 60 sampled LPLC2 cells. Amber markers show the projected positions of the two DNp01 cells. The projection locates the candidate populations for the perturbation experiment. <a href="#ref-release">MaleCNS v1.0</a>, <a href="#ref-ache">Ache et al. (2019)</a>.</figcaption>
+          <figcaption><strong>Figure 3.</strong> Input and readout populations in a documented visual pathway. Blue traces show 60 sampled LPLC2 cells. Amber markers show the projected positions of the two DNp01 cells. The experiments stimulate all 185 traced LPLC2 cells. <a href="#ref-release">MaleCNS v1.0</a>, <a href="#ref-ache">Ache et al. (2019)</a>.</figcaption>
         </figure>
-        <p>For each α, we will sample the stationary baseline before measuring either covariance or response. One set of trajectories at rest will estimate <span class="math">β [C<sub>OB</sub>(0) − C<sub>OB</sub>(t)]</span>. Separate trials initialized from the same stationary law will estimate susceptibility by comparing the mean activity after steps of size +ε and −ε and dividing the difference by <span class="math">2ε</span>. Repeating the estimate at smaller ε tests the linear-response regime. The difference between the measured and covariance-based curves will be reported over time with simulation uncertainty. Agreement at α = 0 checks the procedure. At α &gt; 0, the difference quantifies the error of using the equilibrium formula for that readout and intervention.</p>
+      </section>
+
+      <section aria-labelledby="methods">
+        <h2 id="methods">3. Methods</h2>
+
+        <h3>3.1 An exact test of detailed balance</h3>
+        <p>With the other cells fixed, compare a transition flipping cell <i>i</i> with its reverse. Both select the same site with probability <span class="math">1/N</span>, and both see the same local field because <span class="math">J<sub>ii</sub> = 0</span>. Their log probability ratio is <span class="math">βφ<sub>i</sub>(σ′<sub>i</sub> − σ<sub>i</sub>)</span>. Repeat this calculation for the four configurations of two cells in the order <span class="math">00 → 10 → 11 → 01 → 00</span>. The threshold, baseline field and input from every cell held fixed cancel in the sum.</p>
+        <div class="equation" role="group" aria-label="The two-cell cycle affinity equals beta times gain times the difference between the coupling from i to j and the coupling from j to i.">
+          <div>𝒜<sub>ij</sub> = β<i>g</i> [(J<sub>α</sub>)<sub>ji</sub> − (J<sub>α</sub>)<sub>ij</sub>] = αβ<i>g</i>(J<sub>ji</sub> − J<sub>ij</sub>)</div>
+        </div>
+        <p>If detailed balance held, the probability of each transition divided by that of its reverse would equal the ratio of the two stationary probabilities. Around a closed cycle these ratios telescope to one. A nonzero log ratio 𝒜 for even one cycle therefore establishes irreversibility for the entire chain. For the simulations, we average the single-update log ratio across all attempts, counting self-transitions as zero. In a stationary ensemble the boundary contribution from the log stationary probabilities has mean zero. The resulting rate is the model's dimensionless entropy production per attempted update.</p>
+
+        <h3>3.2 Exact response and Monte Carlo estimates</h3>
+        <p>For the three-cell circuits we enumerate eight configurations, construct the transition matrix <i>P</i>, and solve <span class="math">πP = π</span> with <span class="math">∑<sub>σ</sub> π(σ) = 1</span>. We propagate probability distributions under both signs of the field step, starting each from the unperturbed stationary distribution. The stationary current between configurations is <span class="math">π(σ)P(σ,σ′) − π(σ′)P(σ′,σ)</span>. The exact equilibrium formula follows by differentiating <span class="math">π<sub>ε</sub>P<sub>ε</sub><sup>t</sup> = π<sub>ε</sub></span> and using <span class="math">π′<sub>0</sub>(σ) = β[B(σ) − ⟨B⟩]π<sub>0</sub>(σ)</span> for the Gibbs law perturbed by <span class="math">−εB</span>.</p>
+        <p>For larger graphs, a sweep is <i>N</i> single-site update attempts. We initialize each chain at all zeros or all ones, discard burn-in, and use overlapping windows of the remaining resting path to estimate <span class="math">β⟨(B<sub>0</sub> − b<sub>*</sub>)(O<sub>0</sub> − O<sub>t</sub>)⟩</span>. The constant <span class="math">b<sub>*</sub> = |I|/(1 + exp(βθ))</span> is the input sum expected without coupling. Centering at this fixed value leaves the stationary expectation unchanged. We estimate the driven response by evolving copies of resting configurations with fields <span class="math">+ε</span> and <span class="math">−ε</span> on <i>I</i>, using the same update sites and uniforms for each pair. The readout difference divided by <span class="math">2ε</span> is a finite-field approximation to susceptibility. We subtract the covariance prediction within each chain before estimating uncertainty from independent chains. All intervals are approximate 95% Student intervals, and the time-course bands are pointwise.</p>
+
+        <h3>3.3 Graph, controls and simulation budget</h3>
+        <p>We retain the 165,122 cells marked <em>Traced</em> in the v1.0 release and obtain 24,539,623 nonzero effective edges after applying the sign, diagonal and normalization rules in <a href="#model">Section 1.3</a>. Nested subgraphs start from all 187 input and readout cells, then add neurons ranked by their incoming-weight contribution to these populations and to their immediate suppliers. Each subgraph uses the corresponding principal block of the full coupling matrix. The Frobenius-matched control on 512 cells uses <span class="math"><i>g</i> = ‖J‖<sub>F</sub>/‖S‖<sub>F</sub> = 1.397</span>, which preserves symmetry.</p>
+        <p>We use <span class="math">β = 2</span>, <span class="math"><i>g</i> = 1</span> outside the matched control, uniform <span class="math">θ = 0.35</span>, zero resting field, and <span class="math">ε = 0.05</span> in the larger simulations. Each subgraph condition uses 12 chains, with 16 sweeps of burn-in, 260 resting sweeps and 100 paired starts per chain tracked for three sweeps. The full graph uses eight chains per condition, 20 sweeps of burn-in, 48 resting sweeps and six paired starts tracked for two sweeps. The summary comparison uses the frame closest to two sweeps. Sparse updates cache the recurrent fields and update only outgoing targets after a flip. In the three-cell reference, all 18,000 tested updates agreed with direct field recomputation at <span class="math">α ∈ {0, 0.5, 1}</span>.</p>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">4. Results</h2>
+
+        <h3>4.1 Enumeration resolves a small error on the three-cell MaleCNS circuit</h3>
+        <p>We first used a strongly asymmetric synthetic circuit as a positive control. Its maximum absolute forward response gap was 0.107 across the first 60 update attempts, using a field amplitude of 0.001. In the MaleCNS circuit (body IDs 31563, 22253 and 10010), the directed model's maximum absolute gap was <span class="math">5.50 × 10<sup>−4</sup></span>, and its largest absolute stationary current was <span class="math">6.12 × 10<sup>−5</sup></span>. At the symmetric endpoint both quantities vanished to numerical or finite-field precision. Reducing the field confirmed second-order central-difference error in the exact reference calculation. The covariance predictor is substantially smaller than the driven response for this directed circuit.</p>
+        <figure id="fig-exact">
+          <img src="assets/exact_motif_response.png" width="1890" height="765" loading="lazy" alt="Exact susceptibility and covariance prediction coincide in the symmetric three-cell model and separate in the directed one.">
+          <figcaption><strong>Figure 4.</strong> Exact forward susceptibility and equilibrium prediction in the MaleCNS three-cell circuit. The curves are computed by matrix propagation and share the same vertical scale.</figcaption>
+        </figure>
+
+        <h3>4.2 Time asymmetry becomes measurable as the circuits grow</h3>
+        <p>The 187 anchor cells retain on average 13.4% of DNp01 and 13.6% of LPLC2 incoming effective weight. At 512 neurons the retention for DNp01 is 84.0%, while LPLC2 retention is 18.5%. At 8,192 neurons these figures are 99.7% and 54.6%. A subgraph can thus largely reproduce the direct incoming weights to the readout while retaining only part of the recurrent context of the stimulus population.</p>
+        <figure id="fig-coverage">
+          <img src="assets/coverage.png" width="1512" height="738" loading="lazy" alt="Incoming weight retention increases from roughly 14 percent for both populations to 99.7 percent for DNp01 and 54.6 percent for LPLC2.">
+          <figcaption><strong>Figure 5.</strong> Fractions of the full model’s absolute incoming weights retained in the nested circuits, averaged over each population. Circuit size is displayed on a logarithmic axis.</figcaption>
+        </figure>
+        <p>The anatomical model's mean log ratio increased from 0.247 per 1,000 attempted updates at 512 neurons (95% interval 0.163 to 0.331) to 0.662 at 8,192 neurons (0.630 to 0.694). The intervals at the symmetric endpoint contain zero at every subgraph size. The Frobenius-matched symmetric control on 512 cells also contains zero. Increasing the overall strength of a symmetric coupling leaves the energy argument valid.</p>
+        <p>At the DNp01 readout, every subgraph interval for the response gap near two sweeps contains zero. For example, on 512 cells with anatomical couplings the gap is 0.090 and the 95% interval is −0.134 to 0.314. The sample uncertainty mainly comes from the resting covariance estimate. This mirrors the three-cell benchmark in which 131,072 paired starts still left a Monte Carlo interval much wider than the exact MaleCNS gap of about 0.00050 at two sweeps.</p>
+        <figure id="fig-subgraphs">
+          <img src="assets/subgraph_dynamics.png" width="1890" height="765" loading="lazy" alt="The anatomical model's mean log ratio rises above zero in the larger circuits. All plotted intervals for the response gap include zero.">
+          <figcaption><strong>Figure 6.</strong> Time asymmetry (left) and DNp01 response gap near two sweeps (right). Bars are 95% intervals across 12 independent chains per condition. In the right panel the two conditions are offset horizontally for visibility.</figcaption>
+        </figure>
+        <figure id="fig-response">
+          <img src="assets/response_curves.png" width="1890" height="765" loading="lazy" alt="The response estimates on 512 cells have substantially narrower bands than the covariance estimates for both models.">
+          <figcaption><strong>Figure 7.</strong> Finite-field response and equilibrium predictor over time in the 512-cell circuit. Pointwise bands show the Monte Carlo uncertainty for each curve individually.</figcaption>
+        </figure>
+
+        <h3>4.3 Irreversibility across the traced connectome</h3>
+        <p>The effective coupling from body 31563 to 10010 in the full directed graph is <span class="math">64/20,612</span> and the reverse coupling is zero. At <span class="math">α = 1</span>, the four-step cycle affinity is <span class="math">6.21 × 10<sup>−3</sup></span>. The probability product around the cycle is about 1.00623 times the reverse product for every fixed configuration of the other traced neurons. This establishes that the full stochastic model is irreversible for every <span class="math">α &gt; 0</span> at the chosen positive β and <i>g</i>.</p>
+        <p>Across 165,122 traced neurons, the mean log ratio per 1,000 update attempts was 4.97 (4.93 to 5.01) in the anatomical model and −0.005 (−0.023 to 0.013) in the symmetric control. The first- and second-half comparisons of resting LPLC2 and DNp01 means were compatible with zero drift. At two sweeps the anatomical response gap was 0.090 with a 95% interval of −0.976 to 1.155. The net driven estimate at two sweeps was zero in every chain. With six paired starts per chain, this empirical zero variance gives little information about the precision of the driven estimate.</p>
+        <figure id="fig-full">
+          <img src="assets/full_connectome_result.png" width="1890" height="765" loading="lazy" alt="The exact four-step cycle affinity rises linearly with alpha. On the full traced graph the directed model has a positive mean log ratio and the symmetric model stays at zero.">
+          <figcaption><strong>Figure 8.</strong> An exact configuration-space cycle (left) and sampled time asymmetry (right) in the full traced connectome. The cycle uses two neurons. The Monte Carlo rate uses update attempts throughout the graph, with 95% intervals across eight independent chains per condition.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="discussion">
+        <h2 id="discussion">5. Discussion and conclusion</h2>
+        <p>The symmetric reference ties the stochastic McCulloch–Pitts update to the Gibbs energy and detailed balance. Restoring the antisymmetric couplings breaks the cycle criterion and yields positive mean time asymmetry in the traced model. The exact local certificate proves irreversibility, and the graph-wide estimate measures the mean log probability ratio of sampled transitions. The nested circuits add cells in anatomical relevance order, so changes in circuit size and composition occur together.</p>
+        <p>Fluctuation–dissipation measures a separate property. The departure from equilibrium gives a visible response gap in the exact three-cell calculation. With two binary DNp01 readouts and 185 potential sources of input fluctuations, sampling their cross-covariance demands much more precision. The intervals at the larger scales admit a range of positive and negative errors. Both the exact test and the network-wide result are properties of the fixed-weight model. The field amplitude, threshold, presynaptic sign policy and count normalization specify an operating point. Receptor-specific signs, physiological time calibration and a mapping from neural activity to behavior would require further evidence.</p>
+        <p>Code, data setup, independent-chain estimates and worked assignments are available with the project. Notebook 02 produces the exact motif figure, and Notebooks 05–07 generate the coverage, response and full-connectome figures. <a href="https://github.com/mich1803/the-stochastic-fly">The Stochastic Fly repository</a>.</p>
       </section>
 
       <section class="references" aria-labelledby="references">
         <h2 id="references">References</h2>
         <ol>
           <li id="ref-mp">McCulloch, W. S. and Pitts, W. (1943). <a href="https://doi.org/10.1007/BF02478259">A logical calculus of the ideas immanent in nervous activity</a>.</li>
+          <li id="ref-hopfield">Hopfield, J. J. (1982). <a href="https://doi.org/10.1073/pnas.79.8.2554">Neural networks and physical systems with emergent collective computational abilities</a>. <i>PNAS</i>.</li>
           <li id="ref-malecns">Berg, S. et al. (2026). <a href="https://doi.org/10.1016/j.cell.2026.08.015">Sexual dimorphism in the complete Drosophila male central nervous system connectome</a>. <i>Cell</i>.</li>
           <li id="ref-release">MaleCNS collaboration. <a href="https://male-cns.janelia.org/download/">MaleCNS v1.0 data release</a>.</li>
           <li id="ref-nt">Eckstein, N. et al. (2024). <a href="https://doi.org/10.1016/j.cell.2024.03.016">Neurotransmitter classification from electron microscopy images at synaptic sites in Drosophila melanogaster</a>. <i>Cell</i>.</li>
